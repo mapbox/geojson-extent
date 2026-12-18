@@ -21,7 +21,7 @@ module.exports.polygon = function(_) {
 
 module.exports.bboxify = function(_) {
     return traverse(_).map(function(value) {
-        if (!value) return ;
+        if (!value || this.path.indexOf('properties') !== -1) return;
 
         var isValid = dataAttributes.some(function(attribute){
             if(value[attribute]) {
