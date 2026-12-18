@@ -311,3 +311,13 @@ test('extent', function(t) {
     }), [100, 0, 105, 1], 'example from geojson.org');
     t.end();
 });
+
+test('bboxify leaves feature properties alone', function(t) {
+    var properties = {type: 'Point', coordinates: [3, 4], label: {type: 'Point', coordinates: [5, 6]}};
+    var feature = {type: 'Feature', properties: properties, geometry: {type: 'Point', coordinates: [1, 2]}};
+    var result = geojsonExtent.bboxify(feature);
+    t.deepEqual(result.properties, properties);
+    t.deepEqual(result.geometry.bbox, [1, 2, 1, 2]);
+    t.deepEqual(result.bbox, [1, 2, 1, 2]);
+    t.end();
+});
